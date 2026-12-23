@@ -11,6 +11,8 @@ EXCUSE = (
 
 
 def main() -> None:
+    # Gate guard: exactly one line of 1-160 characters.
+    assert "\n" not in EXCUSE and 1 <= len(EXCUSE) <= 160, len(EXCUSE)
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(EXCUSE + "\n", encoding="utf-8")
